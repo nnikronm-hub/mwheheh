@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Neon Text Animation</title>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #000; /* Хар фон */
+        overflow: hidden;
+        font-family: 'Monoton', cursive;
+    }
+
+    .neon-text {
+        font-size: 3rem;
+        color: #fff;
+        text-shadow:
+            0 0 5px #fff,
+            0 0 10px #fff,
+            0 0 20px #ff00de,
+            0 0 30px #ff00de,
+            0 0 40px #ff00de,
+            0 0 55px #ff00de,
+            0 0 75px #ff00de;
+        animation: flicker 1.5s infinite;
+        text-align: center;
+    }
+
+    @keyframes flicker {
+        0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+            text-shadow:
+            0 0 5px #fff,
+            0 0 10px #fff,
+            0 0 20px #ff00de,
+            0 0 30px #ff00de,
+            0 0 40px #ff00de,
+            0 0 55px #ff00de,
+            0 0 75px #ff00de;
+            opacity: 1;
+        }
+        20%, 22%, 24%, 55% {
+            text-shadow: none;
+            opacity: 0.4;
+        }
+    }
+
+    .emojis {
+        font-size: 2rem;
+        position: absolute;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px) rotate(0deg);}
+        50% { transform: translateY(-20px) rotate(180deg);}
+        100% { transform: translateY(0px) rotate(360deg);}
+    }
+
+    .emoji1 { top: 20%; left: 10%; }
+    .emoji2 { top: 70%; left: 80%; }
+</style>
+</head>
+<body>
+
+<div class="neon-text">Uuyyeee garniihaa orgosiig awj cadsan uu😆</div>
+
+<div class="emojis emoji1">🫧</div>
+<div class="emojis emoji2">🌚</div>
+
+</body>
+</html>
